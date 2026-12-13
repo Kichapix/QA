@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<title>Кедр Маркет — учебный заказ</title>
+<style>
+  body{background:#f1f5f2;color:#132f29;font:16px system-ui}
+  main{max-width:420px;margin:2rem auto;padding:24px 32px;background:white;border-radius:20px}
+  h1{margin-top:0;font-size:26px} label,fieldset{display:block;margin:12px 0}
+  input:not([type=checkbox],[type=radio]),select,button{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:8px;font:inherit;border:1px solid #90a49c;border-radius:6px}
+  fieldset{border:0;padding:0}fieldset label{display:inline-block;margin:4px 8px 0 0}
+  button{background:#086049;color:white;cursor:pointer}
+  [role=alert]{color:#a32227;font-size:14px}output{display:block;margin-top:8px}
+</style>
+<main>
+<h1>Кедр Маркет</h1>
+<p>Учебная форма заказа на 1 580 ₽</p>
+<form novalidate>
+  <label>Имя<input name="customer" autocomplete="off"></label>
+  <div role="alert" id="customer-error"></div>
+  <label>Email<input name="email" type="email"></label>
+  <div role="alert" id="email-error"></div>
+  <label>Телефон<input name="phone" type="tel"></label>
+  <div role="alert" id="phone-error"></div>
+  <label>Город<select name="city"><option>Пермь</option><option>Владивосток</option></select></label>
+  <fieldset><legend>Доставка</legend>
+    <label><input type="radio" name="delivery" value="курьером" checked>Курьером</label>
+    <label><input type="radio" name="delivery" value="самовывоз">Самовывоз</label>
+  </fieldset>
+  <label>Промокод<input name="promo"></label>
+  <div role="alert" id="promo-error"></div>
+  <label><input type="checkbox" name="agreement"> Согласен с условиями</label>
+  <div role="alert" id="agreement-error"></div>
+  <button>Оформить заказ</button>
+</form>
+<output></output>
+</main>
+<script>
+  const form = document.querySelector('form');
+  const result = document.querySelector('output');
+  form.onsubmit = event => {
+    event.preventDefault();
+    result.textContent = '';
+    const data = Object.fromEntries(new FormData(form));
+    const code = data.promo.trim().toUpperCase();
+    const discounts = new Map([['',0], ['KEDR10',10], ['KEDR15',15]]);
+    const errors = {
+      customer: data.customer.trim().length < 2 && 'Введите хотя бы два символа',
+      email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) && 'Проверьте адрес почты',
+      phone: data.phone.replace(/\D/g,'').length !== 11 && 'Нужно 11 цифр',
+      promo: !discounts.has(code) && 'Промокод не найден',
+      agreement: !data.agreement && 'Подтвердите согласие'
+    };
+    let first;
+    for (const [field, error] of Object.entries(errors)) {
+      document.getElementById(field + '-error').textContent = error || '';
+      if (error && !first) first = form.elements[field];
+    }
+    if (first) return first.focus();
+    const total = Math.round(1580 * (100 - discounts.get(code)) / 100);
+    result.textContent = 'Заказ K-1001 принят: ' + total + ' ₽, ' + data.delivery + ', ' + data.city;
+  };
+</script>
+</html>
