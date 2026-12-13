@@ -1,0 +1,11 @@
+13.12.2026 • Chromium • npm test
+
+✓  1 tests/checkout.spec.js:6:3 › К1. Без скидки — итог 1580 ₽ (184ms)
+✓  2 tests/checkout.spec.js:6:3 › К2. KEDR10 — итог 1422 ₽ (167ms)
+✓  3 tests/checkout.spec.js:6:3 › К3. KEDR15 — итог 1343 ₽ (164ms)
+✓  4 tests/checkout.spec.js:15:1 › К4. Ошибка в почте блокирует заказ (166ms)
+✓  5 tests/checkout.spec.js:24:1 › К5. Имя из одного символа отклоняется, из двух проходит (215ms)
+✓  6 tests/vvsu.spec.js:4:1 › В1. Все новости ведут в архив новостей (853ms)
+✓  7 tests/vvsu.spec.js:12:1 › В2. Все анонсы ведут к списку анонсов (762ms)
+✓  8 tests/vvsu.spec.js:20:1 › В3. Поиск открывается и закрывается на главной (684ms)
+8 passed (3.5s)
